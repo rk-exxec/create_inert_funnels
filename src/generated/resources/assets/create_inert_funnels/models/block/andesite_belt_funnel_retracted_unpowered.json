@@ -1,0 +1,10 @@
+{
+  "parent": "create_inert_funnels:block/belt_funnel/block_retracted",
+  "textures": {
+    "base": "create_inert_funnels:block/funnel/andesite_funnel",
+    "block": "create_inert_funnels:block/andesite_block",
+    "direction": "create_inert_funnels:block/funnel/andesite_funnel_neutral",
+    "particle": "create_inert_funnels:block/andesite_block",
+    "redstone": "create_inert_funnels:block/funnel/andesite_funnel_unpowered"
+  }
+}

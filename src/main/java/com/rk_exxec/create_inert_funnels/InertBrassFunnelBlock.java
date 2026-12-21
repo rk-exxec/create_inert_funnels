@@ -1,0 +1,24 @@
+package com.rk_exxec.create_inert_funnels;
+
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.logistics.funnel.BeltFunnelBlock;
+import com.simibubi.create.content.logistics.funnel.BrassFunnelBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+
+public class InertBrassFunnelBlock extends BrassFunnelBlock implements IAbstractInertFunnelBlock {
+    public InertBrassFunnelBlock(BlockBehaviour.Properties p_i48415_1_) {
+        super(p_i48415_1_);
+    }
+
+    @Override
+    public BlockState getEquivalentBeltFunnel(BlockGetter world, BlockPos pos, BlockState state) {
+        Direction facing = getFacing(state);
+        return InertBlocks.BRASS_BELT_FUNNEL_INERT.getDefaultState()
+                .setValue(BeltFunnelBlock.HORIZONTAL_FACING, facing)
+                .setValue(POWERED, state.getValue(POWERED));
+    }
+}

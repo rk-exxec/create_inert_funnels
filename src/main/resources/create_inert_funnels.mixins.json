@@ -1,0 +1,16 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.rk_exxec.create_inert_funnels.mixins",
+    "refmap": "create_inert_funnels.mixins.refmap.json",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "FunnelBlockEntityMixin"
+    ],
+    "client": [
+
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
