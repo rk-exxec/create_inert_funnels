@@ -23,6 +23,7 @@ public class InertBlocks {
 
     public static final BlockEntry<InertAndesiteFunnelBlock> ANDESITE_FUNNEL_INERT =
             REGISTRATE.block("inert_andesite_funnel", InertAndesiteFunnelBlock::new)
+                    .addLayer(() -> RenderType::cutoutMipped)
                     .initialProperties(SharedProperties::stone)
                     .properties(p -> p.mapColor(MapColor.STONE))
                     .transform(pickaxeOnly())
@@ -38,6 +39,7 @@ public class InertBlocks {
 
     public static final BlockEntry<InertBeltFunnelBlock> ANDESITE_BELT_FUNNEL_INERT =
             REGISTRATE.block("inert_andesite_belt_funnel", p -> new InertBeltFunnelBlock(InertBlocks.ANDESITE_FUNNEL_INERT, p))
+                    .addLayer(() -> RenderType::cutoutMipped)
                     .initialProperties(SharedProperties::stone)
                     .properties(p -> p.mapColor(MapColor.STONE))
                     .transform(pickaxeOnly())
@@ -49,6 +51,7 @@ public class InertBlocks {
 
     public static final BlockEntry<InertBrassFunnelBlock> BRASS_FUNNEL_INERT =
             REGISTRATE.block("inert_brass_funnel", InertBrassFunnelBlock::new)
+                    .addLayer(() -> RenderType::cutoutMipped)
                     .initialProperties(SharedProperties::softMetal)
                     .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW))
                     .transform(pickaxeOnly())
@@ -64,6 +67,7 @@ public class InertBlocks {
 
     public static final BlockEntry<InertBeltFunnelBlock> BRASS_BELT_FUNNEL_INERT =
             REGISTRATE.block("inert_brass_belt_funnel", p -> new InertBeltFunnelBlock(InertBlocks.BRASS_FUNNEL_INERT, p))
+                    .addLayer(() -> RenderType::cutoutMipped)
                     .initialProperties(SharedProperties::softMetal)
                     .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW))
                     .transform(pickaxeOnly())
