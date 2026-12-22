@@ -3,7 +3,6 @@ package com.rk_exxec.create_inert_funnels.mixins;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.rk_exxec.create_inert_funnels.CreateInertFunnels;
 import com.rk_exxec.create_inert_funnels.IAbstractInertFunnelBlock;
 import com.rk_exxec.create_inert_funnels.InertBlocks;
@@ -12,8 +11,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 
@@ -38,19 +37,12 @@ public abstract class FunnelBlockEntityMixin extends BlockEntity {
         return original;
     }
 
-//    @WrapOperation(method="determineCurrentMode",
-//            at=@At(value="INVOKE", target="Lcom/simibubi/create/content/logistics/funnel/FunnelBlockEntity;getBlockState()Lnet/minecraft/world/level/block/state/BlockState;"))
-//    BlockState removePoweredState(FunnelBlockEntity instance, Operation<BlockState> original){
-//        CreateInertFunnels.LOGGER.info("Create: Inert Funnels: Checking if block is inert funnel...");
-//        CreateInertFunnels.LOGGER.info(instance.toString());
-//        var state = original.call(instance);
-//        // If the block is an inert funnel return a state with the powered property set to false
-//        if(state.getBlock() instanceof IAbstractInertFunnelBlock){
-//            CreateInertFunnels.LOGGER.info("Create: Inert Funnels: Block is inert funnel, returning false for powered state.");
-//            state.(BlockStateProperties.POWERED, false);
-//        }
-//        return state;
-//    }
+    @WrapMethod(method="determineCurrentMode")
+    private FunnelBlockEntity.Mode determineCurrentMode(Operation<FunnelBlockEntity.Mode> original) {
+        var result = original.call();
+        CreateInertFunnels.LOGGER.info("Create: Inert Funnels: Current mode is {}", result);
+        return result;
+    }
 
     @WrapMethod(method="supportsFiltering")
     private boolean inertFiltering(Operation<Boolean> original) {
