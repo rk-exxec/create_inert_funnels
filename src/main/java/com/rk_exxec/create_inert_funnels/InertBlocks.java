@@ -22,54 +22,54 @@ public class InertBlocks {
     }
 
     public static final BlockEntry<InertAndesiteFunnelBlock> ANDESITE_FUNNEL_INERT =
-            REGISTRATE.block("andesite_funnel", InertAndesiteFunnelBlock::new)
+            REGISTRATE.block("inert_andesite_funnel", InertAndesiteFunnelBlock::new)
                     .initialProperties(SharedProperties::stone)
                     .properties(p -> p.mapColor(MapColor.STONE))
                     .transform(pickaxeOnly())
                     .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
                     .clientExtension(() -> () -> new ReducedDestroyEffects())
                     .onRegister(movementBehaviour(FunnelMovementBehaviour.andesite()))
-                    .blockstate(new InertFunnelGenerator("andesite", false)::generate)
+                    .blockstate(new InertFunnelGenerator("inert_andesite", false)::generate)
                     .item(FunnelItem::new)
                     .tag(AllTags.AllItemTags.CONTRAPTION_CONTROLLED.tag)
-                    .model(InertFunnelGenerator.itemModel("andesite"))
+                    .model(InertFunnelGenerator.itemModel("inert_andesite"))
                     .build()
                     .register();
 
     public static final BlockEntry<InertBeltFunnelBlock> ANDESITE_BELT_FUNNEL_INERT =
-            REGISTRATE.block("andesite_belt_funnel", p -> new InertBeltFunnelBlock(InertBlocks.ANDESITE_FUNNEL_INERT, p))
+            REGISTRATE.block("inert_andesite_belt_funnel", p -> new InertBeltFunnelBlock(InertBlocks.ANDESITE_FUNNEL_INERT, p))
                     .initialProperties(SharedProperties::stone)
                     .properties(p -> p.mapColor(MapColor.STONE))
                     .transform(pickaxeOnly())
                     .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
                     .clientExtension(() -> () -> new ReducedDestroyEffects())
-                    .blockstate(new InertBeltFunnelGenerator("andesite")::generate)
+                    .blockstate(new InertBeltFunnelGenerator("inert_andesite")::generate)
                     .loot((p, b) -> p.dropOther(b, ANDESITE_FUNNEL_INERT.get()))
                     .register();
 
     public static final BlockEntry<InertBrassFunnelBlock> BRASS_FUNNEL_INERT =
-            REGISTRATE.block("brass_funnel", InertBrassFunnelBlock::new)
+            REGISTRATE.block("inert_brass_funnel", InertBrassFunnelBlock::new)
                     .initialProperties(SharedProperties::softMetal)
                     .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW))
                     .transform(pickaxeOnly())
                     .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
                     .clientExtension(() -> () -> new ReducedDestroyEffects())
                     .onRegister(movementBehaviour(FunnelMovementBehaviour.brass()))
-                    .blockstate(new InertFunnelGenerator("brass", true)::generate)
+                    .blockstate(new InertFunnelGenerator("inert_brass", true)::generate)
                     .item(FunnelItem::new)
                     .tag(AllTags.AllItemTags.CONTRAPTION_CONTROLLED.tag)
-                    .model(InertFunnelGenerator.itemModel("brass"))
+                    .model(InertFunnelGenerator.itemModel("inert_brass"))
                     .build()
                     .register();
 
     public static final BlockEntry<InertBeltFunnelBlock> BRASS_BELT_FUNNEL_INERT =
-            REGISTRATE.block("brass_belt_funnel", p -> new InertBeltFunnelBlock(InertBlocks.BRASS_FUNNEL_INERT, p))
+            REGISTRATE.block("inert_brass_belt_funnel", p -> new InertBeltFunnelBlock(InertBlocks.BRASS_FUNNEL_INERT, p))
                     .initialProperties(SharedProperties::softMetal)
                     .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW))
                     .transform(pickaxeOnly())
                     .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
                     .clientExtension(() -> () -> new ReducedDestroyEffects())
-                    .blockstate(new InertBeltFunnelGenerator("brass")::generate)
+                    .blockstate(new InertBeltFunnelGenerator("inert_brass")::generate)
                     .loot((p, b) -> p.dropOther(b, BRASS_FUNNEL_INERT.get()))
                     .register();
 

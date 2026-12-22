@@ -1,0 +1,10 @@
+{
+  "parent": "create_inert_funnels:block/belt_funnel/block_pushing",
+  "textures": {
+    "base": "create_inert_funnels:block/funnel/inert_andesite_funnel",
+    "block": "create_inert_funnels:block/inert_andesite_block",
+    "direction": "create_inert_funnels:block/funnel/inert_andesite_funnel_push",
+    "particle": "create_inert_funnels:block/inert_andesite_block",
+    "redstone": "create_inert_funnels:block/funnel/inert_andesite_funnel_unpowered"
+  }
+}

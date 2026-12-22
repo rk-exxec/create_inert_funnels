@@ -5,7 +5,8 @@
     "refmap": "create_inert_funnels.mixins.refmap.json",
     "compatibilityLevel": "JAVA_21",
     "mixins": [
-        "FunnelBlockEntityMixin"
+        "FunnelBlockEntityMixin",
+        "BlockEntityTypeMixin"
     ],
     "client": [
 

@@ -1,7 +1,7 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"4": "create:block/funnel/brass_funnel"
+		"4": "create_inert_funnels:block/funnel/brass_funnel"
 	},
 	"render_type": "cutout_mipped",
 	"elements": [

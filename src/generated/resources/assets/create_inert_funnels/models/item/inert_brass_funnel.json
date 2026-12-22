@@ -1,0 +1,10 @@
+{
+  "parent": "create_inert_funnels:block/funnel/item",
+  "textures": {
+    "base": "create_inert_funnels:block/funnel/inert_brass_funnel",
+    "block": "create_inert_funnels:block/inert_brass_block",
+    "direction": "create_inert_funnels:block/funnel/inert_brass_funnel_neutral",
+    "particle": "create_inert_funnels:block/inert_brass_block",
+    "redstone": "create_inert_funnels:block/funnel/inert_brass_funnel_unpowered"
+  }
+}

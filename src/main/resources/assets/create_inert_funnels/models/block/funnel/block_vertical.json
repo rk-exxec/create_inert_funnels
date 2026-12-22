@@ -7,7 +7,7 @@
 		"redstone": "create_inert_funnels:block/funnel/brass_funnel_unpowered",
 		"open": "create_inert_funnels:block/funnel/funnel_closed",
 		"frame": "create_inert_funnels:block/funnel/brass_funnel_frame",
-		"particle": "create:block/brass_block"
+		"particle": "create_inert_funnels:block/brass_block"
 	},
 	"render_type": "cutout_mipped",
 	"elements": [
