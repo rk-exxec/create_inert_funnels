@@ -44,7 +44,7 @@ public abstract class FunnelBlockEntityMixin extends BlockEntity {
 //        return result;
 //    }
 
-    @WrapMethod(method="supportsFiltering")
+    @WrapMethod(method="supportsFiltering", remap = false)
     private boolean inertFiltering(Operation<Boolean> original) {
         BlockState blockState = getBlockState();
         if(blockState.getBlock() instanceof IAbstractInertFunnelBlock){

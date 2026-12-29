@@ -33,10 +33,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.CreativeModeTab;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
 import java.util.HashSet;
@@ -61,15 +62,12 @@ public class CreateInertFunnels
 				.andThen(TooltipModifier.mapNull(KineticStats.create(item)))
 		);
 
-    public CreateInertFunnels(IEventBus modEventBus, ModContainer container)
+    public CreateInertFunnels(FMLJavaModLoadingContext context)
     {
+        IEventBus modEventBus = context.getModEventBus();
         modEventBus.addListener(CreateInertFunnels::commonSetup);
         REGISTRATE.registerEventListeners(modEventBus);
         InertBlocks.register();
-//        MyItems.register();
-//        MyDataComponents.register(modEventBus);
-//        MyMenuTypes.register();
-//        MyPackets.register();
 
     }
 

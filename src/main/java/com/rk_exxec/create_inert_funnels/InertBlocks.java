@@ -28,7 +28,6 @@ public class InertBlocks {
                     .properties(p -> p.mapColor(MapColor.STONE))
                     .transform(pickaxeOnly())
                     .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
-                    .clientExtension(() -> () -> new ReducedDestroyEffects())
                     .onRegister(movementBehaviour(FunnelMovementBehaviour.andesite()))
                     .blockstate(new InertFunnelGenerator("inert_andesite", false)::generate)
                     .item(FunnelItem::new)
@@ -44,7 +43,6 @@ public class InertBlocks {
                     .properties(p -> p.mapColor(MapColor.STONE))
                     .transform(pickaxeOnly())
                     .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
-                    .clientExtension(() -> () -> new ReducedDestroyEffects())
                     .blockstate(new InertBeltFunnelGenerator("inert_andesite")::generate)
                     .loot((p, b) -> p.dropOther(b, ANDESITE_FUNNEL_INERT.get()))
                     .register();
@@ -56,7 +54,6 @@ public class InertBlocks {
                     .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW))
                     .transform(pickaxeOnly())
                     .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
-                    .clientExtension(() -> () -> new ReducedDestroyEffects())
                     .onRegister(movementBehaviour(FunnelMovementBehaviour.brass()))
                     .blockstate(new InertFunnelGenerator("inert_brass", true)::generate)
                     .item(FunnelItem::new)
@@ -72,7 +69,6 @@ public class InertBlocks {
                     .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW))
                     .transform(pickaxeOnly())
                     .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
-                    .clientExtension(() -> () -> new ReducedDestroyEffects())
                     .blockstate(new InertBeltFunnelGenerator("inert_brass")::generate)
                     .loot((p, b) -> p.dropOther(b, BRASS_FUNNEL_INERT.get()))
                     .register();
