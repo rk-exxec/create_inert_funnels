@@ -37,8 +37,6 @@ public class InertBeltFunnelGenerator extends SpecialBlockStateGen {
         String prefix = "block/funnel/";
         BeltFunnelBlock.Shape shape = state.getValue(BeltFunnelBlock.SHAPE);
         String shapeName = shape.getSerializedName();
-        boolean powered = state.getOptionalValue(BlockStateProperties.POWERED)
-                .orElse(false);
         String poweredSuffix = "_unpowered";
         String shapeSuffix = shape == BeltFunnelBlock.Shape.PULLING ? "_pull" : shape == BeltFunnelBlock.Shape.PUSHING ? "_push" : "_neutral";
         String name = ctx.getName() + "_" + shapeName + poweredSuffix;

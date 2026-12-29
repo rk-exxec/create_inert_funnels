@@ -1,6 +1,5 @@
 package com.rk_exxec.create_inert_funnels;
 
-import com.simibubi.create.Create;
 import com.simibubi.create.content.logistics.funnel.FunnelBlock;
 import com.simibubi.create.content.logistics.funnel.FunnelItem;
 import com.simibubi.create.foundation.data.SpecialBlockStateGen;
@@ -13,19 +12,27 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 
 public class InertFunnelGenerator extends SpecialBlockStateGen {
 
-    private String type;
-    private ResourceLocation blockTexture;
-    private boolean hasFilter;
+    private final String type;
+    private final ResourceLocation blockTexture;
+    private final boolean hasFilter;
 
     public InertFunnelGenerator(String type, boolean hasFilter) {
         this.type = type;
         this.hasFilter = hasFilter;
         this.blockTexture = CreateInertFunnels.asResource("block/" + type + "_block");
+    }
+
+    @Override
+    protected Property<?>[] getIgnoredProperties(){
+        return new Property<?>[]{BlockStateProperties.POWERED};
     }
 
     @Override
@@ -43,7 +50,7 @@ public class InertFunnelGenerator extends SpecialBlockStateGen {
                                                 BlockState s) {
         String prefix = "block/funnel/";
         String powered = "_unpowered";
-        String closed = s.getValue(FunnelBlock.POWERED) ? "_closed" : "_open";
+        String closed = "_open";
         String extracting = s.getValue(FunnelBlock.EXTRACTING) ? "_push" : "_pull";
         Direction facing = s.getValue(FunnelBlock.FACING);
         boolean horizontal = facing.getAxis()
